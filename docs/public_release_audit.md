@@ -4,7 +4,9 @@ Date: 2026-12-25
 
 This report covers the separate public-release workspace at
 `VisitorLens-public-release`. The original workspace was not overwritten or
-deleted. No remote was added, and nothing was pushed or deployed.
+deleted. This section records the pre-push audit snapshot: at that time no
+remote had been added and nothing had been pushed or deployed. See §10 for
+the published repository and live demo.
 
 ## Final recommendation
 
@@ -153,3 +155,20 @@ values (12,330 sessions, 15.5%, segment 6 at 66.2%, diagnostic best k=3).
 
 Do not add competition data, the competition notebook, competition-fitted
 artifacts, or competition-derived screenshots/statistics to this tree.
+
+## 10. Post-release update — published and live
+
+The pre-push audit above is retained as the release snapshot. After it:
+
+- The public repository was published at
+  <https://github.com/Jaideep-Thiruveedhi/VisitorLens> on `main`
+  (commits `4da6e80` and `41fc926`).
+- Live demo deployed from `main` on Render's free web-service tier:
+  <https://visitorlens-demo.onrender.com>. Health endpoint
+  `/_stcore/health` returns `ok`; browser verification loaded Landing,
+  Overview, Segment Explorer, and Methodology without console/page errors.
+- Final UI QA pass removed remaining old-palette literals, fixed clipped
+  silhouette/inertia chart ranges and the silhouette-best annotation
+  (moved to diagnostic k=3), refreshed all 16 screenshots from page tops,
+  and kept **182 tests passing**.
+- The original workspace was not modified, overwritten, or deleted.

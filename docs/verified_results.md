@@ -99,9 +99,26 @@ mobile 390×844:
 
 All values in the screenshots are UCI public-demo values (for example,
 12,330 sessions, 15.5% observed rate, segment 6 at 66.2%). No competition
-screenshots were reused.
+screenshots were reused. The final UI QA pass fixed the silhouette/inertia
+chart ranges and silhouette-best annotation (k=3), then recaptured all 16
+files with the main scroll container reset to the top.
 
-## 6. Clean-environment check
+## 6. Live deployment verification
+
+- URL: <https://visitorlens-demo.onrender.com>
+- Host: Render free web service, built from GitHub `main` commit `41fc926`.
+- Build: `pip install -r requirements.txt`; start:
+  `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`;
+  `PYTHON_VERSION=3.13.15`.
+- Health endpoint `/_stcore/health`: HTTP 200, body `ok`.
+- Browser check (Chrome/Playwright, 1440×900): Landing rendered
+  ("Understand Every Visit"), **Explore Dashboard** opened Overview with
+  12,330 sessions / 1,908 buyers / 15.5%, Segment Explorer listed
+  High-Value Sessions, and Methodology rendered the UCI k diagnostics.
+  No console errors or page errors were observed. Free-tier cold starts can
+  take up to about 50 seconds after inactivity.
+
+## 7. Clean-environment check
 
 A temporary copy excluding the original workspace history was tested with
 a fresh virtual environment:

@@ -51,6 +51,17 @@ as a technical demo because:
   Hot Magenta** — midnight surfaces (`#050816`/`#0B1026`), blue secondary
   (`#7AA2FF`), hot-magenta primary/CTA and high-segment colours
   (`#FF2FB3`/`#F72585`). Screenshots were recaptured in this palette.
+- Final UI QA purge: removed the remaining pre-palette literals from
+  `ui/charts.py`, `ui/theme.py`, `ui/components.py`,
+  `ui/views/landing.py`, and `ui/views/overview.py`; chart accents and KPI
+  dots now use the shared palette constants.
+- Fixed the k-diagnostics charts: the silhouette chart y-range now covers
+  the full sampled range (peak 0.3677 at k=3) instead of clipping at 0.335,
+  its “Best silhouette” annotation now marks the diagnostic peak k=3 rather
+  than selected k=7, and the inertia-drop chart uses a dynamic y-range.
+- Recaptured all desktop/mobile screenshots with the main scroll container
+  reset to the top, restoring page headers in `behaviour-analysis.png`,
+  `methodology.png`, and the mobile views.
 
 ### Page polish
 
@@ -83,9 +94,14 @@ as a technical demo because:
 
 - Browser: fresh desktop/mobile/setup screenshots recaptured in
   `docs/screenshots/` (including new `landing.png`); zero console/page
-  errors on the desktop capture pass.
+  errors on the desktop capture pass. The final palette-cleanup pass
+  refreshed all 16 screenshots from the top of each page.
+- Live deployment: <https://visitorlens-demo.onrender.com> (Render free
+  web service, built from `main`); browser-verified Landing → Overview →
+  Segment Explorer → Methodology with no console or page errors.
 - Tests: `python -m pytest -q` → **182 passed** (added one landing CTA
-  navigation test; the prior 181-test suite remains green).
+  navigation test and extended the k-diagnostics chart assertions; the
+  prior 181-test suite remains green).
 - ML untouched: no changes to dataset, preprocessing, segmentation,
   artifacts, assignments, or verified statistics.
 
