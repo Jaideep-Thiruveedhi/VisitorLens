@@ -8,12 +8,17 @@
 
 **Live demo:** **<https://visitorlens-demo.onrender.com>**
 
-VisitorLens turns online-session behaviour into seven readable visitor segments
-and lets you inspect what each segment does. This public release is fitted
-**independently** on the public **UCI Online Shoppers Purchasing Intention
-Dataset** (dataset 468, CC BY 4.0). The app loads frozen artifacts read-only,
-never retrains at startup, and shows nearest-centroid segment assignments
-rather than individual purchase predictions.
+**VisitorLens is an unsupervised machine-learning model and its analysis
+dashboard, developed by Jaideep Thiruveedhi.** The model groups online-shopping
+sessions into seven behavioural segments using K-Means; the Streamlit dashboard
+is the interactive interface for analysing those segments, their behavioural
+profiles, and how an individual session maps to them.
+
+This public release is fitted **independently** on the public **UCI Online
+Shoppers Purchasing Intention Dataset** (dataset 468, CC BY 4.0). The app loads
+frozen artifacts read-only, never retrains at startup, and shows
+nearest-centroid segment assignments rather than individual purchase
+predictions.
 
 > **Free-host note:** the demo runs on Render's free tier. If it has been idle,
 > the first request can take up to about 50 seconds while the instance wakes.
@@ -22,6 +27,7 @@ rather than individual purchase predictions.
 
 | | |
 |---|---|
+| **Project** | Unsupervised ML model + interactive analysis dashboard, developed by Jaideep Thiruveedhi. |
 | **Live demo** | <https://visitorlens-demo.onrender.com> |
 | **Dataset** | UCI Online Shoppers Purchasing Intention Dataset (dataset 468) — 12,330 sessions × 18 columns, CC BY 4.0. No competition data or competition-fitted artifacts are included. |
 | **Model** | Ten numeric features → `log1p` on seven skewed features → `StandardScaler` → `KMeans(k=7, n_init=10, random_state=42)`, ordered by ascending observed UCI purchase rate. |
