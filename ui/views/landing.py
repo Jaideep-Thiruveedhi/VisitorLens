@@ -8,6 +8,7 @@ from .. import components as c
 from ..content import PAGE_BY_KEY
 from ..data import AppData, peak_silhouette, selected_silhouette
 from ..formatting import fmt_int, fmt_pct
+from ..theme import ACCENT, AMBER, LAVENDER, MINT
 
 NAV_KEY = "vl_nav"
 
@@ -69,25 +70,25 @@ def render(data: AppData) -> None:
                 "label": "UCI sessions analysed",
                 "value": fmt_int(summary["sessions"]),
                 "detail": f"<strong>{fmt_int(summary['buyers'])}</strong> buyer sessions in the public demo dataset.",
-                "accent": "#A78BFA",
+                "accent": ACCENT,
             },
             {
                 "label": "Observed purchase rate",
                 "value": fmt_pct(summary["purchase_rate"]),
                 "detail": "Descriptive UCI outcome rate — not a prediction for an individual visit.",
-                "accent": "#5EEAD4",
+                "accent": MINT,
             },
             {
                 "label": "Behavioural segments",
                 "value": str(len(segments)),
                 "detail": f"Public KMeans fixed at k=7 · selected silhouette {chosen_silhouette:.3f}.",
-                "accent": "#C4B5FD",
+                "accent": LAVENDER,
             },
             {
                 "label": "Highest observed rate",
                 "value": fmt_pct(highest.purchase_rate),
                 "detail": f"<strong>{highest.label}</strong> · {fmt_int(highest.sessions)} sessions.",
-                "accent": "#F472B6",
+                "accent": AMBER,
             },
         ],
         columns=4,

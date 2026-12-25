@@ -71,7 +71,7 @@ def render(data: AppData) -> None:
                 "value": str(len(segments)),
                 "detail": f"Public KMeans fixed at k=7 · selected silhouette <strong>{chosen_silhouette:.3f}</strong> "
                 f"(diagnostic best k={best_k}: {best_silhouette:.3f}).",
-                "accent": "#A78BFA",
+                "accent": LAVENDER,
             },
             {
                 "label": "Largest segment",

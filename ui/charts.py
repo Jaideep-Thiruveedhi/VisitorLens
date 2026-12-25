@@ -49,8 +49,8 @@ if TYPE_CHECKING:  # pragma: no cover
 
     from .data import AppData, SegmentView
 
-SURFACE_LINE = "#101019"
-MUTED_BAR = "#4B4763"
+SURFACE_LINE = "#0B1026"
+MUTED_BAR = "#3A4270"
 DONUT_LEGEND_LIMIT = 7
 
 
@@ -122,8 +122,8 @@ def segment_distribution_donut(data: "AppData") -> go.Figure:
         paper_bgcolor="rgba(0, 0, 0, 0)",
         plot_bgcolor="rgba(0, 0, 0, 0)",
         hoverlabel={
-            "bgcolor": "#161423",
-            "bordercolor": "rgba(196, 181, 253, 0.38)",
+            "bgcolor": "#111736",
+            "bordercolor": "rgba(122, 162, 255, 0.38)",
             "font": {"family": BODY_FONT_STACK, "size": 12, "color": TEXT},
         },
         annotations=[
@@ -195,7 +195,7 @@ def purchase_rate_bars(data: "AppData") -> go.Figure:
     _apply_category_axis(fig, labels)
     fig.add_vline(
         x=overall,
-        line={"color": "rgba(246, 244, 255, 0.55)", "width": 1.2, "dash": "dot"},
+        line={"color": "rgba(238, 242, 255, 0.55)", "width": 1.2, "dash": "dot"},
     )
     fig.add_annotation(
         x=overall,
@@ -268,7 +268,7 @@ def segment_metric_bars(
     _apply_category_axis(fig, labels)
     fig.add_vline(
         x=overall_value,
-        line={"color": "rgba(246, 244, 255, 0.55)", "width": 1.2, "dash": "dot"},
+        line={"color": "rgba(238, 242, 255, 0.55)", "width": 1.2, "dash": "dot"},
     )
     overall_text = fmt_metric(feature, data.overall["numeric"][feature][statistic])
     fig.add_annotation(
@@ -316,7 +316,7 @@ def share_vs_buyer_dumbbell(data: "AppData") -> go.Figure:
             name="Share of sessions",
             marker={
                 "size": 9,
-                "color": "#6C6884",
+                "color": MUTED,
                 "line": {"color": SURFACE_LINE, "width": 2},
             },
             customdata=[
@@ -620,9 +620,9 @@ def stacked_pages(data: "AppData", *, height: int = 340) -> go.Figure:
     segments = list(data.segments)
     labels = [_segment_label(segment) for segment in segments]
     series = [
-        ("ProductRelated", "Product pages", "#A78BFA"),
-        ("Administrative", "Administrative pages", "#5EEAD4"),
-        ("Informational", "Informational pages", "#FBBF24"),
+        ("ProductRelated", "Product pages", LAVENDER),
+        ("Administrative", "Administrative pages", MINT),
+        ("Informational", "Informational pages", AMBER),
     ]
     totals = [sum(float(s.numeric[field]["mean"]) for field, _, _ in series) for s in segments]
 
@@ -661,9 +661,9 @@ def stacked_time(data: "AppData", *, height: int = 340) -> go.Figure:
     segments = list(data.segments)
     labels = [_segment_label(segment) for segment in segments]
     series = [
-        ("ProductRelated_Duration", "Product browsing", "#A78BFA"),
-        ("Administrative_Duration", "Administrative", "#5EEAD4"),
-        ("Informational_Duration", "Informational", "#FBBF24"),
+        ("ProductRelated_Duration", "Product browsing", LAVENDER),
+        ("Administrative_Duration", "Administrative", MINT),
+        ("Informational_Duration", "Informational", AMBER),
     ]
     totals = [
         sum(float(s.numeric[field]["mean"]) / 60.0 for field, _, _ in series) for s in segments
@@ -892,7 +892,7 @@ def fingerprint_vs_overall(data: "AppData", segment: "SegmentView") -> go.Figure
     _apply_category_axis(fig, labels)
     fig.add_vline(
         x=1.0,
-        line={"color": "rgba(246, 244, 255, 0.5)", "width": 1.1, "dash": "dot"},
+        line={"color": "rgba(238, 242, 255, 0.5)", "width": 1.1, "dash": "dot"},
     )
     fig.add_annotation(
         x=1.0,
@@ -915,7 +915,10 @@ def silhouette_chart(data: "AppData") -> go.Figure:
     ks = [int(row["k"]) for row in rows]
     values = [float(row["silhouette"]) for row in rows]
     selected = int(data.bundle.diagnostics.get("selected_k", 0))
-    colors = [ACCENT if k == selected else "#3D3956" for k in ks]
+    best_k = int(data.bundle.diagnostics.get("silhouette_best_k", selected))
+    best_value = values[ks.index(best_k)] if best_k in ks else max(values, default=0.0)
+    colors = [ACCENT if k == selected else MUTED_BAR for k in ks]
+    y_max = max(max(values, default=0.0) * 1.24, 0.4)
 
     fig = go.Figure(
         go.Bar(
@@ -954,16 +957,16 @@ def silhouette_chart(data: "AppData") -> go.Figure:
         title_text="Number of clusters (k)",
     )
     fig.update_yaxes(
-        range=[0, 0.335],
+        range=[0, y_max],
         title_text="Sampled silhouette score",
         tickformat=".2f",
-        tickvals=[0, 0.1, 0.2, 0.3],
+        tickvals=[round(index * 0.1, 1) for index in range(int(y_max / 0.1) + 1)],
     )
     fig.add_annotation(
-        x=selected,
-        y=0.302,
+        x=best_k,
+        y=min(best_value + 0.045, y_max - 0.012),
         showarrow=False,
-        text="Best sampled silhouette",
+        text=f"Best silhouette · k={best_k}",
         font={"family": BODY_FONT_STACK, "size": 10.5, "color": LAVENDER},
     )
     return fig
@@ -974,7 +977,9 @@ def inertia_drop_chart(data: "AppData") -> go.Figure:
     ks = [int(row["k"]) for row in rows]
     drops = [float(row["inertia_drop_pct"]) for row in rows]
     selected = int(data.bundle.diagnostics.get("selected_k", 0))
-    colors = [ACCENT if k == selected else "#3D3956" for k in ks]
+    colors = [ACCENT if k == selected else MUTED_BAR for k in ks]
+    y_max = max(max(drops, default=0.0) * 1.24, 1.0)
+    tick_step = 10 if y_max >= 15 else 5
 
     fig = go.Figure(
         go.Bar(
@@ -1009,10 +1014,10 @@ def inertia_drop_chart(data: "AppData") -> go.Figure:
         title_text="Number of clusters (k)",
     )
     fig.update_yaxes(
-        range=[0, 19.6],
+        range=[0, y_max],
         ticksuffix="%",
         title_text="Inertia drop vs previous k",
-        tickvals=[0, 5, 10, 15],
+        tickvals=list(range(0, int(y_max) + 1, tick_step)),
     )
     return fig
 
@@ -1044,7 +1049,7 @@ def centroid_distance_bars(data: "AppData", assignment: "SegmentAssignment") -> 
             roles.append("Runner-up centroid")
             text.append(f"{float(assignment.distance_by_segment[sid]):.2f} · runner-up")
         else:
-            colors.append("rgba(167, 139, 250, 0.16)")
+            colors.append("rgba(122, 162, 255, 0.16)")
             roles.append("More distant centroid")
             text.append(f"{float(assignment.distance_by_segment[sid]):.2f}")
     max_distance = max(distances) if distances else 1.0

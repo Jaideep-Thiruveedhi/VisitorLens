@@ -16,7 +16,7 @@ import streamlit as st
 from .formatting import fmt_int, fmt_pct
 from .theme import PLOTLY_CONFIG, SEGMENT_COLORS, rgba, segment_color
 
-DEFAULT_ACCENT = "#A78BFA"
+DEFAULT_ACCENT = "#FF2FB3"
 
 
 def esc(value: Any) -> str:

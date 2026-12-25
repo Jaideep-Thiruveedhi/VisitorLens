@@ -233,8 +233,8 @@ html, body {
   /* Soft dark halo keeps the floating control legible over scrolling content
      without painting a hard header bar across the subtle page glow. */
   box-shadow:
-    0 0 0 7px rgba(8, 8, 13, 0.72),
-    0 0 0 16px rgba(8, 8, 13, 0.34),
+    0 0 0 7px rgba(5, 8, 22, 0.72),
+    0 0 0 16px rgba(5, 8, 22, 0.34),
     0 10px 22px -16px rgba(0, 0, 0, 0.85);
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
@@ -331,7 +331,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button 
   width: 13px;
   height: 13px;
   margin: -3px 0 0 -3px;
-  border: 2.2px solid #0D0B18;
+  border: 2.2px solid #050816;
   border-radius: 50%;
 }
 .vl-brand-mark .vl-mark-lens::after {
@@ -342,7 +342,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button 
   width: 8.5px;
   height: 2.4px;
   border-radius: 2px;
-  background: #0D0B18;
+  background: #050816;
   transform: rotate(45deg);
   transform-origin: left center;
 }
@@ -354,7 +354,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button 
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: #0D0B18;
+  background: #050816;
 }
 .vl-brand-name {
   font-family: var(--vl-font-head);
@@ -501,7 +501,7 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked):
   gap: 0.45rem;
   font-size: 0.68rem;
   font-weight: 500;
-  color: #A7F3D0;
+  color: #A5F3FC;
   background: rgba(76, 201, 240, 0.07);
   border: 1px solid rgba(76, 201, 240, 0.16);
   border-radius: 999px;
@@ -567,7 +567,7 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked):
   border-radius: 999px;
   border: 1px solid rgba(76, 201, 240, 0.24);
   background: rgba(76, 201, 240, 0.07);
-  color: #99F6E4;
+  color: #A5F3FC;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -685,7 +685,7 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked):
 .vl-chip.is-mint {
   border-color: rgba(76, 201, 240, 0.2);
   background: rgba(76, 201, 240, 0.06);
-  color: #99F6E4;
+  color: #A5F3FC;
 }
 .vl-chip code {
   font-family: var(--vl-mono);
@@ -809,7 +809,7 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked):
 .vl-panel.is-tight { padding: 1rem 1.05rem; }
 .vl-panel.is-accent {
   border-color: rgba(122, 162, 255, 0.2);
-  background: linear-gradient(160deg, rgba(255, 47, 179, 0.085) 0%, rgba(16, 16, 25, 0) 46%), var(--vl-surface);
+  background: linear-gradient(160deg, rgba(255, 47, 179, 0.085) 0%, rgba(11, 16, 38, 0) 46%), var(--vl-surface);
 }
 .vl-panel-eyebrow {
   font-size: 0.63rem;
@@ -886,8 +886,8 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked):
   background: rgba(255, 47, 179, 0.055);
 }
 .vl-callout.is-warning {
-  border-color: rgba(251, 191, 36, 0.2);
-  background: rgba(251, 191, 36, 0.055);
+  border-color: rgba(247, 37, 133, 0.2);
+  background: rgba(247, 37, 133, 0.055);
 }
 .vl-callout.is-danger {
   border-color: rgba(248, 113, 113, 0.24);
@@ -908,7 +908,7 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked):
   border: 1px solid rgba(122, 162, 255, 0.2);
   margin-top: 0.05rem;
 }
-.vl-callout.is-warning .vl-callout-icon { color: var(--vl-amber); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.2); }
+.vl-callout.is-warning .vl-callout-icon { color: var(--vl-amber); background: rgba(247, 37, 133, 0.1); border-color: rgba(247, 37, 133, 0.2); }
 .vl-callout.is-danger .vl-callout-icon { color: #FCA5A5; background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.22); }
 .vl-callout-body { min-width: 0; }
 .vl-callout-label {
@@ -1524,7 +1524,7 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked):
 
 /* Select boxes (Streamlit 1.69 React Aria combobox) */
 [data-testid="stSelectbox"] .react-aria-ComboBox > div[role="group"] {
-  background: #0F0F19 !important;
+  background: var(--vl-surface) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
   border-radius: 12px !important;
   min-height: 2.6rem;
@@ -1575,7 +1575,7 @@ div[data-baseweb="popover"] div[role="option"][aria-selected="true"],
 
 /* Number inputs (Streamlit 1.69 React Aria text field) */
 [data-testid="stNumberInput"] [data-testid="stNumberInputContainer"] {
-  background: #0F0F19 !important;
+  background: var(--vl-surface) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
   border-radius: 12px !important;
   min-height: 2.62rem;

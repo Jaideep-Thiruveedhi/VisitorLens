@@ -588,12 +588,23 @@ class TestCharts:
         assert colors[list(silhouette.data[0].x).index(7)] == ACCENT
         assert colors.count(ACCENT) == 1
         assert silhouette.data[0].y[5] == pytest.approx(0.35847, abs=1e-4)
+        # Bars must not be clipped by a hard-coded y range, and the
+        # silhouette-best annotation must mark the diagnostic peak (k=3),
+        # not the selected k=7 bar.
+        silhouette_max = max(float(value) for value in silhouette.data[0].y)
+        assert float(silhouette.layout.yaxis.range[1]) >= silhouette_max
+        peak_annotations = [a for a in silhouette.layout.annotations if a.text.startswith("Best silhouette")]
+        assert len(peak_annotations) == 1
+        assert peak_annotations[0].x == 3
+        assert "k=3" in peak_annotations[0].text
 
         inertia = charts.inertia_drop_chart(app_data)
         assert list(inertia.data[0].x) == list(range(3, 11))
         assert len(inertia.data[0].y) == 8
         assert inertia.data[0].y[0] == pytest.approx(25.7686, abs=0.01)
         assert inertia.layout.yaxis.ticksuffix == "%"
+        inertia_max = max(float(value) for value in inertia.data[0].y)
+        assert float(inertia.layout.yaxis.range[1]) >= inertia_max
 
     def test_centroid_distance_bars_roles(self, app_data: AppData) -> None:
         from src.preprocessing import validate_session_input
