@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "artifact_set": "VisitorLens clustering artifacts",
+  "generated_at_utc": "2026-12-24T21:47:37+00:00",
+  "private": false,
+  "public_demo": true,
+  "dataset": {
+    "name": "Public Demo — UCI Online Shoppers Purchasing Intention Dataset",
+    "source": "UCI Machine Learning Repository, dataset 468",
+    "source_url": "https://archive.ics.uci.edu/dataset/468/online%20shoppers%20purchasing%20intention%20dataset",
+    "doi": "10.24432/C5F88Q",
+    "licence": "CC BY 4.0",
+    "citation": "Sakar, C. & Kastro, Y. (2018). Online Shoppers Purchasing Intention Dataset [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5F88Q.",
+    "sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "rows": 12330,
+    "columns": 18,
+    "sessions": 12330,
+    "buyers": 1908,
+    "purchase_rate": 0.15474452554744525
+  },
+  "methodology": {
+    "clustering_features": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay"
+    ],
+    "log1p_features": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "PageValues"
+    ],
+    "untransformed_numeric_features": [
+      "BounceRates",
+      "ExitRates",
+      "SpecialDay"
+    ],
+    "categorical_usage": "profiling only; never KMeans inputs",
+    "scaler": "StandardScaler fitted on the training cluster matrix",
+    "kmeans": {
+      "n_clusters": 7,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "diagnostics_k_range": [
+      2,
+      10
+    ],
+    "silhouette_sample_size": 5000,
+    "silhouette_chunk_size": 100,
+    "segment_ordering": "ascending observed training purchase rate (Revenue is used only for ordering and profiling, never as a clustering input)",
+    "target_usage": "observed purchase-rate ordering and profiling only",
+    "inference": "load frozen artifacts; never retrain at app startup",
+    "caveat": "These are exploratory behavioural segments fitted on the UCI demo dataset, not definitive personas. Observed segment purchase rates are descriptive, not causal or individual purchase probabilities."
+  },
+  "libraries": {
+    "python": "3.13.15",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "artifact_files": [
+    "scaler.joblib",
+    "kmeans.joblib",
+    "segment_mapping.json",
+    "feature_schema.json",
+    "segment_profiles.json",
+    "diagnostics.json",
+    "artifact_metadata.json"
+  ]
+}

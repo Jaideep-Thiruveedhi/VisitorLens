@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "dataset": "Online Shoppers Purchasing Intention Dataset",
+  "source": "UCI Machine Learning Repository, dataset 468",
+  "source_url": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+  "doi": "10.24432/C5F88Q",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": "Sakar, C. & Kastro, Y. (2018). Online Shoppers Purchasing Intention Dataset [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5F88Q.",
+  "csv_file": "online_shoppers_intention.csv",
+  "csv_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+  "row_index_base": "0-based pandas index into the CSV (header excluded)",
+  "value_note": "features are the ten numeric clustering inputs, rounded to the form's display precision; source_row_index identifies the unmodified UCI row.",
+  "usage_note": "Example UCI sessions from the public dataset for Session Explorer inspection; loading a session fills the form only and does not alter saved profiles.",
+  "sessions": [
+    {
+      "key": "uci_bounce",
+      "label": "Bounce-heavy exit",
+      "description": "One product page, zero browsing time and the dataset's maximum bounce and exit rates.",
+      "row_index": 12180,
+      "features": {
+        "Administrative": 0,
+        "Informational": 0,
+        "ProductRelated": 1,
+        "Administrative_Duration": 0.0,
+        "Informational_Duration": 0.0,
+        "ProductRelated_Duration": 0.0,
+        "PageValues": 0.0,
+        "BounceRates": 0.2,
+        "ExitRates": 0.2,
+        "SpecialDay": 0.0
+      },
+      "context": {
+        "Month": "Dec",
+        "VisitorType": "Returning_Visitor",
+        "Weekend": false
+      },
+      "uci_observed_revenue": false
+    },
+    {
+      "key": "uci_deep_research",
+      "label": "Deep product research",
+      "description": "Very long product browsing with many administrative pages and no PageValues.",
+      "row_index": 7900,
+      "features": {
+        "Administrative": 11,
+        "Informational": 2,
+        "ProductRelated": 189,
+        "Administrative_Duration": 383.3,
+        "Informational_Duration": 256.3,
+        "ProductRelated_Duration": 15454.44,
+        "PageValues": 0.0,
+        "BounceRates": 0.007,
+        "ExitRates": 0.02,
+        "SpecialDay": 0.0
+      },
+      "context": {
+        "Month": "Aug",
+        "VisitorType": "Returning_Visitor",
+        "Weekend": false
+      },
+      "uci_observed_revenue": false
+    },
+    {
+      "key": "uci_high_value",
+      "label": "High-value product journey",
+      "description": "High PageValues and steady product browsing; the UCI row ended in a purchase.",
+      "row_index": 5464,
+      "features": {
+        "Administrative": 3,
+        "Informational": 0,
+        "ProductRelated": 57,
+        "Administrative_Duration": 89.6,
+        "Informational_Duration": 0.0,
+        "ProductRelated_Duration": 1721.91,
+        "PageValues": 204.01,
+        "BounceRates": 0.0,
+        "ExitRates": 0.006,
+        "SpecialDay": 0.0
+      },
+      "context": {
+        "Month": "Nov",
+        "VisitorType": "Returning_Visitor",
+        "Weekend": true
+      },
+      "uci_observed_revenue": true
+    },
+    {
+      "key": "uci_info_deep",
+      "label": "Informational deep-dive",
+      "description": "Six informational pages and over 20 minutes on informational content alongside product browsing.",
+      "row_index": 8234,
+      "features": {
+        "Administrative": 6,
+        "Informational": 6,
+        "ProductRelated": 51,
+        "Administrative_Duration": 294.07,
+        "Informational_Duration": 1343.25,
+        "ProductRelated_Duration": 3472.87,
+        "PageValues": 0.0,
+        "BounceRates": 0.012,
+        "ExitRates": 0.037,
+        "SpecialDay": 0.0
+      },
+      "context": {
+        "Month": "Nov",
+        "VisitorType": "Returning_Visitor",
+        "Weekend": false
+      },
+      "uci_observed_revenue": false
+    },
+    {
+      "key": "uci_special_day",
+      "label": "Special-day visit",
+      "description": "SpecialDay = 1.0 with moderate product browsing and a weekend visit.",
+      "row_index": 174,
+      "features": {
+        "Administrative": 5,
+        "Informational": 0,
+        "ProductRelated": 24,
+        "Administrative_Duration": 41.3,
+        "Informational_Duration": 0.0,
+        "ProductRelated_Duration": 446.93,
+        "PageValues": 0.0,
+        "BounceRates": 0.0,
+        "ExitRates": 0.009,
+        "SpecialDay": 1.0
+      },
+      "context": {
+        "Month": "Feb",
+        "VisitorType": "Returning_Visitor",
+        "Weekend": true
+      },
+      "uci_observed_revenue": false
+    },
+    {
+      "key": "uci_new_short",
+      "label": "New visitor short browse",
+      "description": "New visitor with three product pages and under a minute of browsing.",
+      "row_index": 11178,
+      "features": {
+        "Administrative": 0,
+        "Informational": 0,
+        "ProductRelated": 3,
+        "Administrative_Duration": 0.0,
+        "Informational_Duration": 0.0,
+        "ProductRelated_Duration": 31.0,
+        "PageValues": 0.0,
+        "BounceRates": 0.0,
+        "ExitRates": 0.033,
+        "SpecialDay": 0.0
+      },
+      "context": {
+        "Month": "Dec",
+        "VisitorType": "New_Visitor",
+        "Weekend": false
+      },
+      "uci_observed_revenue": false
+    }
+  ]
+}

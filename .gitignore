@@ -1,0 +1,14 @@
+# Local credentials and configuration - never commit
+.streamlit/secrets.toml
+.env
+.env.*
+
+# Local tooling and generated caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+outputs/
+.DS_Store
+Thumbs.db

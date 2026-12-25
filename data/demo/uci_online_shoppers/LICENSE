@@ -1,0 +1,32 @@
+Attribution and licence notice
+==============================
+
+The file `online_shoppers_intention.csv` in this folder is an unmodified copy of
+the "Online Shoppers Purchasing Intention Dataset" from the UCI Machine Learning
+Repository (dataset 468), and the rows in `demo_sessions.json` are derived from
+that file.
+
+  Dataset:  Online Shoppers Purchasing Intention Dataset
+  Source:   UCI Machine Learning Repository, dataset 468
+            https://archive.ics.uci.edu/dataset/468/online%20shoppers%20purchasing%20intention%20dataset
+  DOI:      10.24432/C5F88Q (https://doi.org/10.24432/C5F88Q)
+  Creators: C. Sakar and Yomi Kastro (2018)
+  Licence:  Creative Commons Attribution 4.0 International (CC BY 4.0)
+            https://creativecommons.org/licenses/by/4.0/
+  Donated to UCI: 8/30/2018
+
+You are free to share and adapt this material for any purpose, provided you give
+appropriate credit, provide a link to the licence, and indicate if changes were
+made. The demo rows in `demo_sessions.json` are a derived selection: ten numeric
+fields rounded to display precision, with the source row index, row context and
+original Revenue label retained for provenance. No changes were made to
+`online_shoppers_intention.csv`.
+
+This UCI dataset is solely public-demo training source for the independently
+fitted VisitorLens public-demo artifacts in `models/public_demo/`.
+
+Suggested attribution:
+
+  Sakar, C. & Kastro, Y. (2018). Online Shoppers Purchasing Intention Dataset
+  [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5F88Q.
+  Licensed under CC BY 4.0.

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "selected_k": 7,
+  "silhouette_best_k": 3,
+  "selection_rule": "Public demo fixes k=7 by specification. Diagnostics for k=2..10 are recorded, including silhouette_best_k, but do not override the specified seven-cluster demo model.",
+  "silhouette_method": {
+    "metric": "euclidean",
+    "sampling": "RandomState(random_state).permutation(n)[:sample_size], matching sklearn.metrics.silhouette_score(sample_size=...)",
+    "sample_size": 5000,
+    "random_state": 42,
+    "chunk_size": 100,
+    "note": "Computed in memory-safe row chunks; mathematically equivalent to scikit-learn's sampled silhouette calculation."
+  },
+  "k_selection": [
+    {
+      "k": 2,
+      "inertia": 90021.72681810368,
+      "silhouette": 0.26473740117862316,
+      "inertia_drop_pct": null
+    },
+    {
+      "k": 3,
+      "inertia": 66824.38806434495,
+      "silhouette": 0.3677159939241259,
+      "inertia_drop_pct": 25.768600063216805
+    },
+    {
+      "k": 4,
+      "inertia": 51346.81867512005,
+      "silhouette": 0.32711945041903384,
+      "inertia_drop_pct": 23.16155798437183
+    },
+    {
+      "k": 5,
+      "inertia": 43067.021321798515,
+      "silhouette": 0.35241659318348667,
+      "inertia_drop_pct": 16.125239239667803
+    },
+    {
+      "k": 6,
+      "inertia": 36983.67525797528,
+      "silhouette": 0.3604844703094398,
+      "inertia_drop_pct": 14.125300234646435
+    },
+    {
+      "k": 7,
+      "inertia": 34126.33141930567,
+      "silhouette": 0.35846962753622236,
+      "inertia_drop_pct": 7.725959680152232
+    },
+    {
+      "k": 8,
+      "inertia": 30773.973743841347,
+      "silhouette": 0.32317886043395444,
+      "inertia_drop_pct": 9.823375487609127
+    },
+    {
+      "k": 9,
+      "inertia": 28651.382093531087,
+      "silhouette": 0.3283570073931476,
+      "inertia_drop_pct": 6.897359658451793
+    },
+    {
+      "k": 10,
+      "inertia": 26824.377166284023,
+      "silhouette": 0.31165372626118837,
+      "inertia_drop_pct": 6.376672934251104
+    }
+  ],
+  "selected_model": {
+    "k": 7,
+    "n_init": 10,
+    "random_state": 42,
+    "inertia": 34126.33141930567,
+    "n_iter": 29,
+    "silhouette": 0.35846962753622236,
+    "raw_cluster_sessions": [
+      981,
+      849,
+      828,
+      3028,
+      1497,
+      3889,
+      1258
+    ],
+    "segment_sessions": [
+      828,
+      849,
+      3889,
+      3028,
+      981,
+      1258,
+      1497
+    ],
+    "raw_cluster_purchase_rates": [
+      0.1304791029561672,
+      0.04122497055359246,
+      0.0036231884057971015,
+      0.06737120211360634,
+      0.6619906479625919,
+      0.04165595268706608,
+      0.30604133545310014
+    ],
+    "segment_purchase_rates": [
+      0.0036231884057971015,
+      0.04122497055359246,
+      0.04165595268706608,
+      0.06737120211360634,
+      0.1304791029561672,
+      0.30604133545310014,
+      0.6619906479625919
+    ]
+  },
+  "interpretation": "Sampled silhouettes for k=2..10 range 0.2647–0.3677; the silhouette-best diagnostic k is 3. The public demo nevertheless fixes k=7 by specification. Treat segments as exploratory behavioural groups, not separated personas. Observed purchase rates are descriptive UCI outcomes, not causal or individual probabilities."
+}
